@@ -17,8 +17,12 @@ include("Score.jl")
 include("MainAlgorithm.jl")
 
 #Small helper functions
-powerset(x) = Iterators.flatten(subsets(x, i) for i in 0:length(x))
 powerset(x::SmallBitSet) = subsets(x)
+function powerset(x::AbstractSmallSet{N,T}) where {N,T}
+    v = values(x)
+    return (SmallSet{N,T}(@inbounds v[i]; unique=true) for i in subsets(length(x)))
+end
+
 adjacency_matrix(g) = BitMatrix(isAncestor(g, x, y) for x in vertices(g), y in vertices(g))
 
 #Iterating through pairs
@@ -46,6 +50,7 @@ export
     allCombinationPairs,
     adjacency_matrix,
     plotNetwork,
+    powerset,
     #GraphStructure.jl
     Graph,
     GraphEdge,

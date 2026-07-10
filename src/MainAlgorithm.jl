@@ -81,6 +81,11 @@ function search(g, score, getOperator; verbose=false, progressBar)
                 valid || continue
 
                 op = score(op)
+
+                #LGES (less greedy)
+                #if any candidate score is negative immediately discard
+                op.scoreDelta < 0 && return getOperator(g, x, y)
+
                 op > currentOperator && (currentOperator = op)
             end
 

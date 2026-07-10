@@ -19,12 +19,9 @@ end
 
 
 """
-    isBlocked!(g, x, y, nodesRemoved, T, witnesses)
+    isBlocked(g, x, y, nodesRemoved, T, witnesses)
 
-Like `isBlocked`, but exploits monotonicity: if some previously-tested
-`Tᵢ ⊆ T` already blocked every semi-directed path, so does `T`
-(Chickering 2002). Skips the search whenever a witness already covers `T`,
-and records `T` as a new witness otherwise.
+If some previously-tested `Tᵢ ⊆ T` already blocked every semi-directed path, so does `T` (Chickering 2002). Skips the search whenever a witness already covers `T`, and records `T` as a new witness otherwise.
 """
 function isBlocked(g, x, y, nodesRemoved, T, witnesses)
     any(w -> w ⊆ T, witnesses) && return (true, witnesses)
@@ -63,10 +60,10 @@ function isBlocked(g, x, y, nodesRemoved)
 
         (queue, current) = pop(queue)
 
-        # Note: doing the children and neighbors loops separately is faster for SmallSets because it avoid a union
+        # Note: doing the children and neighbors loops separately is faster for SmallSets because it avoids a union
         for v in children(g, current)
 
-            #skip y → x for turn operator (this won't affect intsert b/c x and y are not connected)
+            #skip y → x for turn operator (this won't affect insert b/c x and y are not connected)
             current == y && v == x && continue
 
             v == x && return false   # semi-directed path exists

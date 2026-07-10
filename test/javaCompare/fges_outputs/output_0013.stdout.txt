@@ -1,4 +1,4 @@
-Elapsed initializeForwardEdgesFromEmptyGraph = 16 ms
+Elapsed initializeForwardEdgesFromEmptyGraph = 0 ms
 1. INSERT "X20" --> "X17" [] 390.54937665157286 degree = 1 indegree = 1 cond = 1
 Starting Orientation Step D.
 Finishing Orientation Step D.
@@ -113,7 +113,7 @@ Orienting edge (Meek R1 triangle ("X9"-->"X4"---"X2")): "X4" --> "X2"
 Orienting edge (Meek R1 triangle ("X9"-->"X11"---"X10")): "X11" --> "X10"
 Orienting edge (Meek R1 triangle ("X9"-->"X20"---"X17")): "X20" --> "X17"
 Finishing Orientation Step D.
-Elapsed time = 0.172 s
+Elapsed time = 0.078 s
 Starting Orientation Step D.
 Finishing Orientation Step D.
 Starting Orientation Step D.

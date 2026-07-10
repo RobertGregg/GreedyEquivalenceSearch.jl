@@ -1,6 +1,12 @@
 #Define an abstract type for all operators. This is useful for the isless definitions 
 abstract type AbstractOperator end
 
+function Base.show(io::IO, op::AbstractOperator)
+    arrow = ["→","↺","-/→"][priority(op)]
+    opName = nameof(typeof(op))
+    print(io,"$opName($(op.x) $arrow $(op.y), $(op.scoreDelta))")
+end
+
 ####################################################################
 #  Insert Operator 
 ####################################################################
@@ -23,10 +29,6 @@ function InsertOperator(g, x, y)
     return InsertOperator(x, y, ∅, NAyx, parentsY, -Inf)
 end
 
-
-function Base.show(io::IO, op::InsertOperator)
-    print(io, "InsertOperator($(op.x) → $(op.y))")
-end
 
 ####################################################################
 #  Delete Operator 
@@ -54,11 +56,6 @@ function DeleteOperator(g, x, y)
 end
 
 
-function Base.show(io::IO, op::DeleteOperator)
-    print(io, "DeleteOperator($(op.x) -/→ $(op.y))")
-end
-
-
 ####################################################################
 #  Turn Operator
 ####################################################################
@@ -83,10 +80,6 @@ function TurnOperator(g, x, y)
     return TurnOperator(x, y, ∅, NAyx, parentsX, parentsY, -Inf)
 end
 
-function Base.show(io::IO, op::TurnOperator)
-    print(io, "TurnOperator($(op.x) ↺ $(op.y))")
-end
-
 
 
 ####################################################################
@@ -108,7 +101,7 @@ priority(::Type{<:TurnOperator})   = 2
 priority(::Type{<:InsertOperator}) = 1
 priority(op::AbstractOperator) = priority(typeof(op))
 
-#Operators are the same, use score then x then y to define odering
+#Operators are the same, use score, then x, then y to define odering
 function Base.isless(a::T, b::T) where T<:AbstractOperator
     return (a.scoreDelta, a.x, a.y) < (b.scoreDelta, b.x, b.y)
 end

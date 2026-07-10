@@ -1422,7 +1422,7 @@ Orienting edge (Meek R1 triangle ("X4"-->"X18"---"X3")): "X18" --> "X3"
 Orienting edge (Meek R2 triangle ("X11"-->"X18"-->"X15", "X11"--"X15")): "X11" --> "X15"
 Orienting edge (Meek R2 triangle ("X4"-->"X18"-->"X15", "X4"--"X15")): "X4" --> "X15"
 Finishing Orientation Step D.
-Elapsed time = 0.422 s
+Elapsed time = 0.25 s
 Starting Orientation Step D.
 Orienting edge (Meek R1 triangle ("X4"-->"X11"---"X1")): "X11" --> "X1"
 Finishing Orientation Step D.

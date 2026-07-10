@@ -17,6 +17,15 @@ df = CSV.read("test/javaCompare/simulatedDAGs/large_sim_data.csv", DataFrame)
 gJulia = ges(df; progress=true)
 
 
+######################################################
+# Run Once
+######################################################
+
+for i in 1:5
+    dataID = @sprintf("%04d", i)
+    df = CSV.read("test/javaCompare/simulatedDAGs/dag_data_$(dataID).csv", DataFrame)
+    g = ges(df; progress=true)
+end
 
 ######################################################
 # Benchmark Eslapsed time
@@ -265,9 +274,3 @@ align = (:right, :bottom) )
 fig_hamming
 
 save("test/javaCompare/results/hamming.png", fig_hamming) 
-
-
-df = CSV.read("test/testdata.csv", DataFrame)
-df = df[:,1:1000]
-
-g = ges(df; progress=true)
