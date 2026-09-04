@@ -10,3 +10,6 @@ Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
 SmallCollections = "2b935e18-93d6-40ac-ae34-fe54c09f00e1"
 SmallCombinatorics = "4c2fb5cd-5fa8-4952-858b-935ef2e5e854"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[compat]
+AlgebraOfGraphics = "0.13.2"
